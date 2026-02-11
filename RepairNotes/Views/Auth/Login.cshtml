@@ -1,0 +1,150 @@
+﻿
+
+@model RepairNotes.Models.LoginModel
+@{
+    ViewData["Title"] = "Вход в систему";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+        min-height: 100vh;
+        margin: 0;
+    }
+
+    /* Возвращаем белую шапку */
+    .navbar {
+        background: white !important;
+        height: 55px;
+        border-radius: 5px;
+        display: flex;
+        align-items: center;
+        padding-left: 20px;
+    }
+
+    .navbar-brand {
+        margin: 0;
+        font-size: 18px;
+        line-height: 55px; /* Выравнивание по высоте шапки */
+        color: #2c3e50 !important; /* Приятный темно-синий цвет */
+        text-decoration: none;
+    }
+
+    .login-container {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        width: 100%;
+        max-width: 400px;
+        margin: 50px auto;
+    }
+
+    .login-title {
+        color: #2c3e50;
+        text-align: center;
+        margin-bottom: 30px;
+        font-weight: 300;
+        font-size: 28px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #e8eeff;
+        border-radius: 8px;
+        font-size: 16px;
+        transition: all 0.3s ease;
+        background: #f8faff;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+    .btn-login {
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+    .alert {
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        text-align: center;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .alert-danger {
+        background: #ffe6e6;
+        color: #d63031;
+        border: 1px solid #ff7675;
+    }
+
+    .text-danger {
+        color: #d63031;
+        font-size: 14px;
+        margin-top: 5px;
+        display: block;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .register-link {
+        margin-top: 10px;
+    }
+</style>
+
+<div class="login-container">
+    <h1 class="login-title">Вход в систему</h1>
+
+    @if (ViewBag.ErrorMessage != null)
+    {
+        <div class="alert alert-danger">
+            @ViewBag.ErrorMessage
+        </div>
+    }
+
+    <form method="post">
+        <div class="form-group">
+            <input type="email" class="form-control" placeholder="Email" asp-for="Email" required />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <input type="password" class="form-control" placeholder="Пароль" asp-for="Password" required />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn-login">Войти</button>
+
+        <div class="register-link">
+            Нет аккаунта? <a href="/Auth/Register">Зарегистрироваться</a>
+        </div>
+    </form>
+</div>
+

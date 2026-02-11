@@ -1,0 +1,261 @@
+﻿@model RepairPlanner.Controllers.CreateProjectModel
+@{
+    ViewData["Title"] = "Создать новый проект";
+}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 700px;
+        }
+
+        .form-title {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 300;
+            font-size: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .form-input, .form-textarea, .form-select {
+            width: 93%;
+            padding: 12px 15px;
+            border: 2px solid #e8eeff;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f8faff;
+        }
+
+            .form-input:focus, .form-textarea:focus, .form-select:focus {
+                outline: none;
+                border-color: #667eea;
+                background: white;
+                box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            }
+
+        .form-textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            background: #ffe6e6;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            display: @(string.IsNullOrEmpty(ViewBag.ErrorMessage) ? "none" : "block");
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+            margin-top: 30px;
+        }
+
+        .btn-cancel {
+            padding: 12px 24px;
+            background: #95a5a6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+        }
+
+            .btn-cancel:hover {
+                background: #7f8c8d;
+            }
+
+        .btn-save {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+            .btn-save:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        .budget-info {
+            color: #666;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1 class="form-title">Создать новый проект</h1>
+
+        <div id="errorMessage" class="error-message">@ViewBag.ErrorMessage</div>
+
+        <form method="post" action="/Home/CreateProject">
+            <div class="form-group">
+                <label class="form-label" for="Title">Название проекта <span class="required">*</span></label>
+                <input type="text" id="Title" name="Title" class="form-input"
+                       placeholder="Например: Ремонт квартиры на Ленина 10" required
+                       value="@Model?.Title">
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="Description">Описание проекта</label>
+                <textarea id="Description" name="Description" class="form-textarea"
+                          placeholder="Подробное описание проекта, цели и задачи">@Model?.Description</textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label" for="StartDate">Дата начала</label>
+                    <input type="date" id="StartDate" name="StartDate" class="form-input"
+                           value="@(Model?.StartDate ?? DateTime.Now.ToString("yyyy-MM-dd"))">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="Deadline">Дата завершения</label>
+                    <input type="date" id="Deadline" name="Deadline" class="form-input"
+                           value="@(Model?.Deadline ?? DateTime.Now.AddMonths(3).ToString("yyyy-MM-dd"))">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label" for="Status">Статус проекта <span class="required">*</span></label>
+                    <select id="Status" name="Status" class="form-select" required>
+                        <option value="0" selected="@(Model?.Status == 0)">Планируется</option>
+                        <option value="1" selected="@(Model?.Status == 1)">В работе</option>
+                        <option value="2" selected="@(Model?.Status == 2)">Завершен</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="Budget">Предполагаемый бюджет (руб.)</label>
+                    <input type="number" id="Budget" name="Budget" class="form-input"
+                           placeholder="500000" min="0" step="1000"
+                           value="@Model?.Budget">
+                    <div class="budget-info">Оставьте 0 если бюджет не определен</div>
+                </div>
+            </div>
+
+            <div class="form-buttons">
+                <a href="/Home/Index" class="btn-cancel">Отмена</a>
+                <button type="submit" class="btn-save">Создать проект</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.querySelector('form').addEventListener('submit', function(event) {
+            const title = document.getElementById('Title').value.trim();
+            const errorElement = document.getElementById('errorMessage');
+
+            // Валидация названия
+            if (!title) {
+                event.preventDefault();
+                errorElement.textContent = 'Введите название проекта';
+                errorElement.style.display = 'block';
+                return false;
+            }
+
+            // Проверка дат
+            const startDate = document.getElementById('StartDate').value;
+            const deadline = document.getElementById('Deadline').value;
+
+            if (startDate && deadline) {
+                const start = new Date(startDate);
+                const end = new Date(deadline);
+                if (end < start) {
+                    event.preventDefault();
+                    errorElement.textContent = 'Дата завершения не может быть раньше даты начала';
+                    errorElement.style.display = 'block';
+                    return false;
+                }
+            }
+
+            // Проверка бюджета
+            const budget = document.getElementById('Budget').value;
+            if (budget && parseFloat(budget) < 0) {
+                event.preventDefault();
+                errorElement.textContent = 'Бюджет не может быть отрицательным';
+                errorElement.style.display = 'block';
+                return false;
+            }
+
+            // Показываем загрузку
+            const saveButton = document.querySelector('.btn-save');
+            saveButton.textContent = 'Создание...';
+            saveButton.disabled = true;
+
+            return true;
+        });
+
+        // Автоматическая установка даты завершения +3 месяца от даты начала
+        document.getElementById('StartDate').addEventListener('change', function() {
+            const startDate = this.value;
+            if (startDate) {
+                const start = new Date(startDate);
+                const end = new Date(start);
+                end.setMonth(end.getMonth() + 3);
+
+                const deadlineInput = document.getElementById('Deadline');
+                if (!deadlineInput.value) {
+                    deadlineInput.value = end.toISOString().split('T')[0];
+                }
+            }
+        });
+    </script>
+</body>
+</html>

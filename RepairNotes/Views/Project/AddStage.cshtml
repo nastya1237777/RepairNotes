@@ -1,0 +1,372 @@
+﻿@model RepairPlanner.Controllers.ProjectController.AddStageModel
+@{
+    ViewData["Title"] = "Добавить этап";
+}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .form-title {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 300;
+            font-size: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .form-input, .form-textarea {
+            width: 91%;
+            padding: 12px 15px;
+            border: 2px solid #e8eeff;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f8faff;
+        }
+
+        .form-select {
+            width: 99%;
+            padding: 12px 15px;
+            border: 2px solid #e8eeff;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f8faff;
+        }
+
+            .form-input:focus, .form-textarea:focus, .form-select:focus {
+                outline: none;
+                border-color: #667eea;
+                background: white;
+                box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            }
+
+        .form-textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+
+
+        .material-item {
+            background: #f8faff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #e8eeff;
+        }
+
+        .material-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr auto;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .material-input-small {
+            padding: 8px 10px;
+            font-size: 14px;
+        }
+
+        .btn-remove-material {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 5px 10px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+            .btn-remove-material:hover {
+                background: #c0392b;
+            }
+
+        .btn-add-material {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+            .btn-add-material:hover {
+                background: #2980b9;
+            }
+
+
+
+        .error-message {
+            color: #e74c3c;
+            background: #ffe6e6;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+            margin-top: 30px;
+        }
+
+        .btn-cancel {
+            padding: 12px 24px;
+            background: #95a5a6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+        }
+
+            .btn-cancel:hover {
+                background: #7f8c8d;
+            }
+
+        .btn-save {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+            .btn-save:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            }
+
+        .required {
+            color: #e74c3c;
+        }
+       
+
+
+        
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1 class="form-title">Добавить новый этап</h1>
+
+        <div id="errorMessage" class="error-message"></div>
+
+
+
+        <form id="stageForm" method="post" action="/Project/AddStage">
+            <input type="hidden" id="projectId" name="ProjectId" value="@ViewBag.ProjectId" />
+
+            <div class="form-group">
+                <label class="form-label" for="Title">Название этапа <span class="required">*</span></label>
+                <input type="text" id="Title" name="Title" class="form-input"
+                       placeholder="Например: Покраска стен" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="Description">Описание</label>
+                <textarea id="Description" name="Description" class="form-textarea"
+                          placeholder="Подробное описание работ"></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label" for="StartDate">Дата начала</label>
+                    <input type="date" id="StartDate" name="StartDate" class="form-input"
+                           value="@DateTime.Now.ToString("yyyy-MM-dd")">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="EndDate">Дата окончания</label>
+                    <input type="date" id="EndDate" name="EndDate" class="form-input"
+                           value="@DateTime.Now.AddDays(7).ToString("yyyy-MM-dd")">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="Responsible">Ответственный</label>
+                <input type="text" id="Responsible" name="Responsible" class="form-input"
+                       placeholder="ФИО исполнителя">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="Status">Статус</label>
+                <select id="Status" name="Status" class="form-select">
+                    <option value="0">Планируется</option>
+                    <option value="1">В работе</option>
+                    <option value="2">Завершен</option>
+                </select>
+            </div>
+
+            <!-- СЕКЦИЯ МАТЕРИАЛОВ -->
+            <div style="margin-top: 30px; border-top: 2px solid #e8eeff; padding-top: 20px;">
+                <h3 style="color: #2c3e50; margin-bottom: 15px;">📦 Материалы для этапа</h3>
+
+                <div id="materialsContainer">
+                    <!-- Материалы будут добавляться здесь динамически -->
+                    <div class="material-item" style="background: #f8faff; padding: 15px; border-radius: 8px; margin-bottom: 10px;">
+                        <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr auto; gap: 10px; align-items: center;">
+                            <div>
+                                <input type="text" name="MaterialNames[]" class="form-input" placeholder="Название материала" style="font-size: 14px;">
+                            </div>
+                            <div>
+                                <input type="number" name="MaterialQuantities[]" class="form-input" placeholder="Кол-во" style="font-size: 14px;" min="0" step="0.01">
+                            </div>
+                            <div>
+                                <input type="text" name="MaterialUnits[]" class="form-input" placeholder="ед." style="font-size: 14px;" value="шт">
+                            </div>
+                            <div>
+                                <input type="number" name="MaterialPrices[]" class="form-input" placeholder="Цена" style="font-size: 14px;" min="0" step="0.01">
+                            </div>
+                            <div>
+                                <button type="button" onclick="removeMaterial(this)" style="background: #e74c3c; color: white; border: none; border-radius: 5px; padding: 5px 10px; cursor: pointer;">×</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" onclick="addMaterial()" style="margin-top: 10px; background: #3498db; color: white; border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer; font-size: 14px;">
+                    + Добавить материал
+                </button>
+            </div>
+
+            <div class="form-buttons">
+                <a href="/Project/Details/@ViewBag.ProjectId" class="btn-cancel">Отмена</a>
+                <button type="submit" class="btn-save">Сохранить этап</button>
+            </div>
+
+            
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('stageForm').addEventListener('submit', function(event) {
+            const title = document.getElementById('Title').value.trim();
+            const errorElement = document.getElementById('errorMessage');
+
+            // Валидация
+            if (!title) {
+                event.preventDefault();
+                errorElement.textContent = 'Введите название этапа';
+                errorElement.style.display = 'block';
+                return false;
+            }
+
+            // Проверяем даты
+            const startDate = document.getElementById('StartDate').value;
+            const endDate = document.getElementById('EndDate').value;
+
+            if (startDate && endDate) {
+                const start = new Date(startDate);
+                const end = new Date(endDate);
+                if (end < start) {
+                    event.preventDefault();
+                    errorElement.textContent = 'Дата окончания не может быть раньше даты начала';
+                    errorElement.style.display = 'block';
+                    return false;
+                }
+            }
+
+            // Показываем загрузку
+            const saveButton = document.querySelector('.btn-save');
+            saveButton.textContent = 'Сохранение...';
+            saveButton.disabled = true;
+
+            // Форма отправится обычным способом
+            return true;
+        });
+
+                // Функция для добавления нового поля материала
+        function addMaterial() {
+            const container = document.getElementById('materialsContainer');
+            const materialIndex = container.children.length;
+
+            const materialDiv = document.createElement('div');
+            materialDiv.className = 'material-item';
+            materialDiv.style.cssText = 'background: #f8faff; padding: 15px; border-radius: 8px; margin-bottom: 10px;';
+
+            materialDiv.innerHTML = `
+                <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr auto; gap: 10px; align-items: center;">
+                    <div>
+                        <input type="text" name="MaterialNames[]" class="form-input" placeholder="Например: Краска водоэмульсионная" style="font-size: 14px;">
+                    </div>
+                    <div>
+                        <input type="number" name="MaterialQuantities[]" class="form-input" placeholder="Кол-во" style="font-size: 14px;" min="0" step="0.01" value="1">
+                    </div>
+                    <div>
+                        <input type="text" name="MaterialUnits[]" class="form-input" placeholder="ед." style="font-size: 14px;" value="шт">
+                    </div>
+                    <div>
+                        <input type="number" name="MaterialPrices[]" class="form-input" placeholder="Цена за ед." style="font-size: 14px;" min="0" step="0.01" value="0">
+                    </div>
+                    <div>
+                        <button type="button" onclick="removeMaterial(this)" style="background: #e74c3c; color: white; border: none; border-radius: 5px; padding: 5px 10px; cursor: pointer;">×</button>
+                    </div>
+                </div>
+            `;
+
+            container.appendChild(materialDiv);
+        }
+
+        // Функция для удаления поля материала
+        function removeMaterial(button) {
+            const materialItem = button.closest('.material-item');
+            if (materialItem && document.querySelectorAll('.material-item').length > 1) {
+                materialItem.remove();
+            }
+        }
+    </script>
+</body>
+</html>

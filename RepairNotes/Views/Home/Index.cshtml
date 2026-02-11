@@ -1,0 +1,305 @@
+﻿@model RepairPlanner.Controllers.DashboardViewModel
+@{
+    ViewData["Title"] = "Мои проекты ремонта";
+}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        /* Возвращаем белую шапку */
+        .navbar {
+            background: white !important;
+            height: 55px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            padding-left: 20px;
+        }
+
+        .navbar-brand {
+            margin: 0;
+            font-size: 18px;
+            line-height: 55px; /* Выравнивание по высоте шапки */
+            color: #2c3e50 !important; /* Приятный темно-синий цвет */
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: white;
+            font-size: 32px;
+            font-weight: 300;
+        }
+
+        .user-info {
+            color: white;
+            font-size: 18px;
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+
+        .btn-create {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+            .btn-create:hover {
+                background: white;
+                color: #667eea;
+            }
+
+        .stats-bar {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 30px;
+            font-size: 18px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease;
+        }
+
+            .project-card:hover {
+                transform: translateY(-5px);
+            }
+
+        .project-title {
+            color: #2c3e50;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .project-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .status-planning {
+            background: #ffeaa7;
+            color: #e17055;
+        }
+
+        .status-progress {
+            background: #a29bfe;
+            color: white;
+        }
+
+        .status-completed {
+            background: #55efc4;
+            color: #00b894;
+        }
+
+        .project-dates {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .project-budget {
+            color: #2c3e50;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .project-stages {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .deadlines-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            color: #2c3e50;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .deadline-item {
+            background: #fff;
+            border-left: 4px solid #e74c3c;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+        }
+
+        .deadline-warning {
+            border-left-color: #e74c3c;
+            background: #ffeaa7;
+        }
+
+        .deadline-normal {
+            border-left-color: #3498db;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка с приветствием -->
+        <div class="header">
+            <div>
+                <h1 class="welcome-title">Мои проекты ремонта</h1>
+                <div class="user-info">Добро пожаловать, @Model.UserName!</div>
+            </div>
+            <button class="btn-create" onclick="location.href='/Home/CreateProject'">+ Создать проект</button>
+        </div>
+
+        <!-- Статистика -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-number">@Model.TotalProjects</div>
+                <div>Всего проектов</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">@Model.Projects.Count(p => p.Status == 1)</div>
+                <div>Активных</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">@Model.NearDeadlines.Count</div>
+                <div>Ближайших дедлайнов</div>
+            </div>
+        </div>
+
+        <!-- Блок ближайших дедлайнов -->
+        <div class="deadlines-section">
+            <h2 class="section-title">📅 Ближайшие дедлайны</h2>
+            @if (Model.NearDeadlines.Any())
+            {
+                foreach (var deadline in Model.NearDeadlines)
+                {
+                    <div class="deadline-item @(deadline.DaysLeft <= 2 ? "deadline-warning" : "deadline-normal")">
+                        <strong>@deadline.StageName</strong><br>
+                        📍 @deadline.ProjectName | 📅
+                        @if (deadline.DaysLeft == 0)
+                        {
+                            <text>Сегодня!</text>
+                        }
+                        else if (deadline.DaysLeft == 1)
+                        {
+                            <text>Завтра</text>
+                        }
+                        else
+                        {
+                            <text>Через @deadline.DaysLeft дня</text>
+                        }
+                    </div>
+                }
+            }
+            else
+            {
+                <div style="text-align: center; color: #666; padding: 20px;">
+                    🎉 Нет ближайших дедлайнов!
+                </div>
+            }
+        </div>
+
+        <!-- Сетка проектов -->
+        <div class="projects-grid">
+            @foreach (var project in Model.Projects)
+            {
+                <div class="project-card">
+                    @{
+                        var statusClass = project.Status == 0 ? "status-planning" :
+                        project.Status == 1 ? "status-progress" : "status-completed";
+                        var statusText = project.Status == 0 ? "Планируется" :
+                        project.Status == 1 ? "В работе" : "Завершен";
+                    }
+                    <div class="project-status @statusClass">@statusText</div>
+                    <h3 class="project-title">@project.Title</h3>
+                    @if (project.StartDate.HasValue)
+                    {
+                        <div class="project-dates">📅 @project.StartDate.Value.ToString("dd.MM.yyyy") - @project.Deadline?.ToString("dd.MM.yyyy")</div>
+                    }
+                    <div class="project-budget">💰 @project.Budget.ToString("N0") руб.</div>
+                    <div class="project-stages">📋 @project.StagesCount этапов</div>
+                    <div style="margin-top: 15px;">
+                    
+                        <button onclick="location.href='/Project/Details/@project.Id'" style="background: #667eea; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer;">Открыть проект</button>
+                    </div>
+                </div>
+            }
+
+            <!-- Кнопка создания нового проекта -->
+            <div class="project-card" style="background: rgba(255,255,255,0.7); border: 2px dashed #667eea; display: flex; align-items: center; justify-content: center; cursor: pointer;"
+                 onclick="location.href='/Home/CreateProject'">
+                <div style="text-align: center; color: #667eea;">
+                    <div style="font-size: 48px; margin-bottom: 10px;">+</div>
+                    <div>Создать новый проект</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function createProject() {
+            alert('Здесь будет форма создания проекта!');
+        }
+
+        function openProject(projectId) {
+            alert('Открываем проект ' + projectId);
+        }
+    </script>
+</body>
+</html>
